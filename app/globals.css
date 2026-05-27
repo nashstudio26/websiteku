@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  /* Kopi Senja - Warm Coffee Color Palette */
+  --background: 36 39% 97%; /* Warm cream #FAF7F2 */
+  --foreground: 30 10% 15%; /* Dark coffee brown */
+
+  --card: 36 33% 96%;
+  --card-foreground: 30 10% 15%;
+
+  --popover: 36 39% 97%;
+  --popover-foreground: 30 10% 15%;
+
+  --primary: 25 55% 28%; /* Rich espresso brown #6B4423 */
+  --primary-foreground: 36 39% 97%;
+
+  --secondary: 30 25% 90%; /* Light tan */
+  --secondary-foreground: 30 10% 15%;
+
+  --muted: 30 20% 92%;
+  --muted-foreground: 30 10% 45%;
+
+  --accent: 35 65% 48%; /* Warm amber/caramel #C6883D */
+  --accent-foreground: 36 39% 97%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 30 20% 88%;
+  --input: 30 20% 88%;
+  --ring: 25 55% 28%;
+
+  --chart-1: 25 55% 28%;
+  --chart-2: 35 65% 48%;
+  --chart-3: 30 25% 60%;
+  --chart-4: 30 20% 75%;
+  --chart-5: 36 33% 85%;
+
+  --radius: 0.75rem;
+  --success: 142 76% 36%;
+  --warning: 38 92% 50%;
+}
+
+.dark {
+  --background: 20 14% 8%; /* Deep coffee black */
+  --foreground: 36 25% 92%;
+
+  --card: 20 12% 12%;
+  --card-foreground: 36 25% 92%;
+
+  --popover: 20 12% 10%;
+  --popover-foreground: 36 25% 92%;
+
+  --primary: 35 65% 55%; /* Warm amber in dark mode */
+  --primary-foreground: 20 14% 8%;
+
+  --secondary: 20 10% 18%;
+  --secondary-foreground: 36 25% 92%;
+
+  --muted: 20 10% 20%;
+  --muted-foreground: 30 15% 60%;
+
+  --accent: 35 55% 48%;
+  --accent-foreground: 20 14% 8%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 20 10% 20%;
+  --input: 20 10% 20%;
+  --ring: 35 65% 55%;
+
+  --chart-1: 35 65% 55%;
+  --chart-2: 25 55% 45%;
+  --chart-3: 30 30% 50%;
+  --chart-4: 30 20% 40%;
+  --chart-5: 20 12% 30%;
+
+  --success: 142 76% 42%;
+  --warning: 38 92% 55%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.dark .glass {
+  background: hsl(var(--background) / 0.7);
+}
+
+/* Smooth transitions */
+.transition-theme {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
